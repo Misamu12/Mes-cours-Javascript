@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours javascript </title>
+</head>
+<body>
+    <script>
+        // afficher un chiffre entre 0 et 10 , sinon c'est une erreur
+
+let user = prompt("Entrez un nombre entre 0 et 10 :");
+let i = 10
+
+if (user < 0 || user > i) {
+    alert("Vous n'avez pas saisi un nombre valide entre 0 et 10.")
+} else {
+   while( user > 0 && user < i ) {
+       alert("Sortie de resultat : " + user)
+       console.log(user);
+       
+       user = user - 1;
+   }
+}
+    </script>
+</body>
+</html>
