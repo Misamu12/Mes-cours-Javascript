@@ -1,20 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width= , initial-scale=1.0">
-    <title>Hello</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire Sécurisé</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        form {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
 </head>
 <body>
-    
-    
-</body>
+
+<h2>Formulaire Sécurisé</h2>
+<form onsubmit="return validateAge()" action="hello.html">
+    <label for="name">Nom:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="password">Mot de passe:</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="age">Âge:</label>
+    <input type="number" id="age" name="age" required min="19">
+
+    <input type="submit" value="Envoyer">
+</form>
+
 <script>
-let i = 1
-   while (i == 30) {
-    console.log(i);
-    i++
-   }
-    
+    function validateAge() {
+        const age = document.getElementById('age').value;
+        if (age < 18) {
+            alert('Vous devez avoir plus de 18 ans pour vous inscrire.');
+            return false;
+        }
+        return true;
+    }
 </script>
+
+</body>
 </html>
